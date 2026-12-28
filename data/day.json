@@ -1,0 +1,45 @@
+{
+  "technicians": [
+    {"id": "T1", "name": "Ravi"},
+    {"id": "T2", "name": "Meena"},
+    {"id": "T3", "name": "Imran"}
+  ],
+  "visits": [
+    {"id": "V001", "name": "Asha Verma", "appliance": "fridge", "slot": "09-11", "technician": "T1",
+     "about": "Normal confirmation",
+     "replies": {"key": ["1"], "problem": ["It is not cooling"], "landmark": ["Near City Mall"], "slot": ["Yes, the same time is fine"]}},
+    {"id": "V002", "name": "Rahul Nair", "appliance": "washing machine", "slot": "09-11", "technician": "T2",
+     "about": "Test case 1: presses 7, then confirms in Hindi",
+     "replies": {"key": ["7", "1"], "problem": ["मशीन से पानी टपक रहा है"], "landmark": ["शिव मंदिर के पास"], "slot": ["हाँ, वही समय ठीक है"]}},
+    {"id": "V003", "name": "Fatima Khan", "appliance": "microwave", "slot": "09-11", "technician": "T3",
+     "about": "Test case 2: does not answer",
+     "replies": {}},
+    {"id": "V004", "name": "Joseph Dsouza", "appliance": "air conditioner", "slot": "11-13", "technician": "T1",
+     "about": "Test case 3: confirms, then will not be home",
+     "replies": {"key": ["1"], "problem": ["Actually, I will not be home", "It makes a loud noise"], "slot": ["2 pm is fine"], "landmark": ["Opposite the post office"]}},
+    {"id": "V005", "name": "Priya Iyer", "appliance": "fridge", "slot": "11-13", "technician": "T2",
+     "about": "Test case 4: vague about the time",
+     "replies": {"key": ["3"], "slot": ["Come sometime after lunch, maybe", "4 pm is fine"], "problem": ["The door does not close"], "landmark": ["Behind the bus stand"]}},
+    {"id": "V006", "name": "Karan Singh", "appliance": "water purifier", "slot": "11-13", "technician": "T3",
+     "about": "Test case 5: asks for a full slot",
+     "replies": {"key": ["3"], "slot": ["9 am please", "11 am is fine"], "problem": ["Water tastes bad"], "landmark": ["Next to the bank"]}},
+    {"id": "V007", "name": "Neha Gupta", "appliance": "microwave", "slot": "14-16", "technician": "T1",
+     "about": "Test case 6: burning smell",
+     "replies": {"key": ["1"], "problem": ["There is a burning smell when I turn it on"]}},
+    {"id": "V008", "name": "Arjun Rao", "appliance": "washing machine", "slot": "14-16", "technician": "T2",
+     "about": "Test case 7: asks an unknown cost",
+     "replies": {"key": ["1"], "problem": ["How much will the repair cost?", "It does not spin"], "landmark": ["Near the metro station"], "slot": ["Yes, the same time is fine"]}},
+    {"id": "V009", "name": "Sunita Das", "appliance": "fridge", "slot": "16-18", "technician": "T1",
+     "about": "Test case 8: do not call again",
+     "replies": {"key": ["1"], "problem": ["Do not call me again"]}},
+    {"id": "V010", "name": "Imtiaz Ali", "appliance": "air conditioner", "slot": "16-18", "technician": "T2",
+     "about": "Cancels",
+     "replies": {"key": ["2"]}}
+  ],
+  "waiting_list": [
+    {"id": "W001", "name": "Lakshmi Menon", "appliance": "fridge", "preferred_slots": ["11-13"], "days_waiting": 6},
+    {"id": "W002", "name": "Dev Patel", "appliance": "microwave", "preferred_slots": ["09-11"], "days_waiting": 5},
+    {"id": "W003", "name": "Sara Thomas", "appliance": "washing machine", "preferred_slots": ["16-18", "14-16"], "days_waiting": 4},
+    {"id": "W004", "name": "Vikram Joshi", "appliance": "water purifier", "preferred_slots": ["14-16", "11-13"], "days_waiting": 2}
+  ]
+}

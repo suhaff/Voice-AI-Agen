@@ -16,7 +16,7 @@ def offline(monkeypatch):
 
 def call(*replies):
     script = iter(replies)
-    result = run_call(VISIT, lambda _: next(script))
+    result = run_call(VISIT, lambda turn: next(script))
     assert next(script, None) is None, "call ended before the customer finished"
     return result
 

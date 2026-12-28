@@ -55,6 +55,8 @@ class CallState(TypedDict, total=False):
     heard: str  # what the customer just said or pressed
     question: str | None  # question waiting for the FAQ lookup
     transcript: Annotated[list[dict], operator.add]
+    reply: dict | None  # the latest reply as JSON
+    extracted: Annotated[list[dict], operator.add]  # every reply as JSON
     next: str  # which node runs next
     # Counters, so no loop can run for ever
     missed_calls: int
@@ -70,3 +72,17 @@ class CallState(TypedDict, total=False):
     urgent: bool
     do_not_call: bool
     human_reasons: Annotated[list[str], operator.add]
+
+
+class Decision(TypedDict):
+    """What agent 3 decided for one visit or one waiting customer."""
+
+    case_id: str
+    customer: str
+    from_waiting_list: bool
+    action: Literal["schedule", "human", "cancelled", "wait"]
+    slot: str | None
+    technician_id: str | None
+    needs_human: bool
+    urgent: bool
+    reason: str

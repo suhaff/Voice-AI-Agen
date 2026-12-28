@@ -16,7 +16,8 @@ def place_call(state: CallState) -> dict:
 
 def listen_for_key(state: CallState) -> dict:
     """Say the menu and pause until the customer presses a key."""
-    heard = interrupt(state["say"]).strip()
+    heard = interrupt({"visit_id": state["visit_id"], "say": state["say"],
+                       "asked": "key"}).strip()
     return {
         "heard": heard,
         "transcript": [

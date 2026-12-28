@@ -3,7 +3,7 @@ from langgraph.types import interrupt
 
 from app.llm import understand_reply
 from app.messages import slot_list, text
-from app.models import SLOTS, CallState
+from app.models import SLOTS, CallState, CustomerReply
 from app.rag import answer_question
 from app.safety import asks_not_to_be_called, mentions_danger
 
@@ -42,7 +42,8 @@ def ask_details(state: CallState) -> dict:
 
 def listen_for_details(state: CallState) -> dict:
     """Say the question and pause until the customer replies."""
-    heard = interrupt(state["say"]).strip()
+    heard = interrupt({"visit_id": state["visit_id"], "say": state["say"],
+                       "asked": missing_detail(state)}).strip()
     return {
         "heard": heard,
         "transcript": [
@@ -54,9 +55,8 @@ def listen_for_details(state: CallState) -> dict:
 
 
 def understand(state: CallState) -> dict:
-    """Turn the reply into JSON with the model, then apply plain rules to it."""
+    """Turn the reply into JSON with the model."""
     heard, language = state["heard"], state["language"]
-    asked = missing_detail(state)
 
     # Safety and do-not-call come first and work even if the model is down.
     if mentions_danger(heard):
@@ -67,12 +67,20 @@ def understand(state: CallState) -> dict:
         return _unclear(state, text("unclear", language))
 
     try:
-        reply = understand_reply(heard, asked, state["say"] or state["transcript"][-2]["text"],
-                                 state["booked_slot"])
+        reply = understand_reply(heard, missing_detail(state),
+                                 state["transcript"][-2]["text"], state["booked_slot"])
     except Exception as error:  # any model or network fault: a person takes over
         return _to_human(f"AI model failed ({type(error).__name__})", language)
+    return {"reply": reply.model_dump(), "extracted": [reply.model_dump()],
+            "next": "apply_rules"}
 
-    language = reply.language
+
+def apply_rules(state: CallState) -> dict:
+    """Decide what the understood reply changes. Plain rules, no AI."""
+    reply = CustomerReply(**state["reply"])
+    heard, language = state["heard"], reply.language
+    asked = missing_detail(state)
+
     if reply.danger:
         return _danger(reply.appliance_problem or heard, language)
     if reply.intent == "do_not_call":
