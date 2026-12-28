@@ -1,0 +1,7 @@
+{
+  "visit_id": "V001",
+  "customer_name": "Asha Verma",
+  "appliance": "fridge",
+  "booked_slot": "11-13",
+  "open_slots": ["14-16", "16-18"]
+}
